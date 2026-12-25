@@ -42,6 +42,7 @@
 		FC3ECC3B2F6F05B5000460F8 /* SyncEngineError.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3ECC282F6F05B5000460F8 /* SyncEngineError.swift */; };
 		FC3ECC3C2F6F05B5000460F8 /* ProtocolSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3ECC3D2F6F05B5000460F8 /* ProtocolSession.swift */; };
 		FC3ECC612F6F0B00000460F8 /* NetworkPathObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3ECC602F6F0B00000460F8 /* NetworkPathObserver.swift */; };
+		D4E1CA412FA3000100000001 /* SyncNowIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E1CA402FA3000100000001 /* SyncNowIntent.swift */; };
 		FC3ECC712F6F0C00000460F8 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3ECC702F6F0C00000460F8 /* Log.swift */; };
 		FC3ECCA02F7A0001000460F8 /* HMACAuthHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3ECCA12F7A0001000460F8 /* HMACAuthHelper.swift */; };
 		FC3ECCC02F8A0002000460F8 /* BackgroundTransitionRefCount.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3ECCC12F8A0002000460F8 /* BackgroundTransitionRefCount.swift */; };
@@ -92,6 +93,7 @@
 		FC3ECC2C2F6F05B5000460F8 /* UploadStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadStore.swift; sourceTree = "<group>"; };
 		FC3ECC3D2F6F05B5000460F8 /* ProtocolSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolSession.swift; sourceTree = "<group>"; };
 		FC3ECC602F6F0B00000460F8 /* NetworkPathObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkPathObserver.swift; sourceTree = "<group>"; };
+		D4E1CA402FA3000100000001 /* SyncNowIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncNowIntent.swift; sourceTree = "<group>"; };
 		FC3ECC702F6F0C00000460F8 /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
 		FC3ECCA12F7A0001000460F8 /* HMACAuthHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HMACAuthHelper.swift; sourceTree = "<group>"; };
 		FC3ECCC12F8A0002000460F8 /* BackgroundTransitionRefCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundTransitionRefCount.swift; sourceTree = "<group>"; };
@@ -210,6 +212,7 @@
 				D4E1C9F72F8B000100000001 /* SharedFilesRoutePolicy.swift */,
 				D2C0A4C610F1EE6DEAF9DAB0 /* SharedFilesService.swift */,
 				FC3ECC602F6F0B00000460F8 /* NetworkPathObserver.swift */,
+				D4E1CA402FA3000100000001 /* SyncNowIntent.swift */,
 				FC3ECC702F6F0C00000460F8 /* Log.swift */,
 			);
 			path = SyncEngine;
@@ -400,6 +403,7 @@
 				D4E1C9FC2F95000100000001 /* WakeOnLanService.swift in Sources */,
 				0DAC8ECE3480320FE184A423 /* SharedFilesService.swift in Sources */,
 				FC3ECC612F6F0B00000460F8 /* NetworkPathObserver.swift in Sources */,
+				D4E1CA412FA3000100000001 /* SyncNowIntent.swift in Sources */,
 				FC3ECC712F6F0C00000460F8 /* Log.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

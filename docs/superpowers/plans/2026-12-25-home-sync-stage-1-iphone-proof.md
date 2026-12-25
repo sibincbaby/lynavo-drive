@@ -45,7 +45,8 @@ personal GitHub account.
 
 - [ ] `struct SyncNowIntent: AppIntent` with `openAppWhenRun = false`
 - [ ] Hold a background task; log run id, protected-data state, Wi-Fi state, and
-      one tick per second through `syncDiagnosticsLog`, for at most 180 seconds
+      one tick per second to `Documents/sync-now-probe.log`, for at most 180 seconds.
+      `syncDiagnosticsLog` is in memory only, so it would not survive iOS ending the app
 - [ ] It does not call `SyncEngineManager` or start a sync
 
 **Verify:** the Xcode Release build passes; the action appears in Shortcuts.
@@ -53,7 +54,8 @@ personal GitHub account.
 ### Task 3: Ten locked arrivals (owner)
 
 - [ ] Automation: join home Wi-Fi, run immediately, "Sync Now"
-- [ ] Ten arrivals with the phone locked; export mobile diagnostics
+- [ ] Ten arrivals with the phone locked; copy
+      `sync-now-probe.log` from the Files app
 
 **Verify:** at least 8 of 10 runs logged, each with 20 or more ticks. Otherwise
 **stop** and revisit approaches B and C.
