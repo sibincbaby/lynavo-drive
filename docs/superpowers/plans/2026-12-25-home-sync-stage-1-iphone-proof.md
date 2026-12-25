@@ -4,14 +4,13 @@
 the home Wi-Fi can run its code while the phone is locked.
 
 **Architecture:** Xcode on the owner's Mac installs the app with a free Apple ID.
-A bare App Intent then measures the background time iOS allows. The GitHub `.ipa`
-build plus SideStore is the fallback.
+A bare App Intent then measures the background time iOS allows.
 
-**Tech Stack:** Xcode, Swift AppIntents, Shortcuts, GitHub Actions
+**Tech Stack:** Xcode, Swift AppIntents, Shortcuts
 
 **Spec:** `docs/superpowers/specs/2026-12-25-home-arrival-android-receiver-design.md`
 
-Stages 3 to 5 get their own plan after Task 4 passes.
+Stages 3 to 5 get their own plan after Task 3 passes.
 
 ## Global Constraints
 
@@ -26,23 +25,12 @@ personal GitHub account.
 
 ## Review Focus
 
-- `.ipa` without `main.jsbundle`: app opens to an error screen. Checked in Task 1.
+- App without `main.jsbundle`: it opens to an error screen. Checked in Task 1.
 - iPhone restarted and not yet unlocked: the probe must not touch the pairing.
 - Wi-Fi rejoined twice in a row: each run logs its own id.
 - iOS ends the run early: the last tick is already on disk.
 
-### Task 1: Build an unsigned `.ipa` (fallback, workflow already added)
-
-**Files:** Create `.github/workflows/personal-ios-ipa.yml`
-
-- [ ] Manual workflow on `macos-26`, using the setup steps from `native-builds.yml`
-- [ ] Build Release for `generic/platform=iOS` with `CODE_SIGNING_ALLOWED=NO`
-- [ ] Fail if the app lacks `main.jsbundle`; zip as `Payload/*.app`; upload
-
-**Verify:** the run succeeds, and the downloaded `.ipa` contains the executable,
-`Info.plist`, and `main.jsbundle`.
-
-### Task 2: Install the unchanged app (owner, on one iPhone)
+### Task 1: Install the unchanged app (owner, on one iPhone)
 
 - [ ] In Xcode, sign with a free Apple ID and, if needed, a unique bundle ID; keep
       both changes uncommitted
@@ -50,7 +38,7 @@ personal GitHub account.
 
 **Verify:** the app opens to its first screen. **Stop** if signing fails.
 
-### Task 3: Add the "Sync Now" probe
+### Task 2: Add the "Sync Now" probe
 
 **Files:** Create `apps/mobile/ios/SyncEngine/SyncNowIntent.swift`; modify
 `apps/mobile/ios/LynavoDrive.xcodeproj/project.pbxproj`
@@ -62,7 +50,7 @@ personal GitHub account.
 
 **Verify:** the Xcode Release build passes; the action appears in Shortcuts.
 
-### Task 4: Ten locked arrivals (owner)
+### Task 3: Ten locked arrivals (owner)
 
 - [ ] Automation: join home Wi-Fi, run immediately, "Sync Now"
 - [ ] Ten arrivals with the phone locked; export mobile diagnostics

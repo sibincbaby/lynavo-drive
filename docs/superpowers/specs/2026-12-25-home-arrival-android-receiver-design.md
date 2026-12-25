@@ -97,8 +97,6 @@ existing mobile app stays a sender.
 
 - Xcode on the owner's Mac builds, signs, and installs the iOS app with a free
   Apple ID. Signing expires after 7 days. Team and bundle ID changes stay local.
-- Fallback: a manual GitHub Actions workflow in the fork builds an unsigned `.ipa`
-  without secrets, and SideStore signs and refreshes it on the phone.
 - The Android app is built locally and installed with `adb`.
 
 ### 5. Rules and docs in the fork
